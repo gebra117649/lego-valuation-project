@@ -1,0 +1,17 @@
+﻿# Python virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local environment variables and secrets
+.env
+.env.*
+
+# macOS / Windows
+.DS_Store
+Thumbs.db

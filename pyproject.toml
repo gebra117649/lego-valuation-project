@@ -1,0 +1,20 @@
+[project]
+name = "lego-valuation-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Gebra", email = "fuzes.erzsebet@protonmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+]
+
+[project.scripts]
+lego-valuation-project = "lego_valuation_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
