@@ -49,10 +49,16 @@ lego-valuation-project/
 ## Environment Setup
 This project uses uv for dependency management (Python 3.12): uv sync --locked
 
-###Sources of csv-s:
-https://rebrickable.com/downloads/
-- sets.csv - A készletek törzsadatai: set_num, name, year (kiadás éve), theme_id, num_parts (elemszám) és img_url (közvetlen kép URL a Streamlit alkalmazáshoz).
-- themes.csv - A témák hierarchiája (id, name, parent_id), amivel pontosan azonosítani tudod a licencelt témákat (pl. Star Wars, Harry Potter, Marvel).
-- inventories.csv
-- inventory_minifigs.csv - Ezek összekapcsolásával pontosan kiszámolhatod az adott készlethez tartozó minifigurák számát (minifig_count), ha a másodpiaci táblából ez hiányos lenne.
+---
+## Modeling Progress & Baseline Results
+### Leak-Free Preprocessing & Split Methodology
+* **Data Leakage Prevention:** Secondary market columns (`current_price, `roi_pct``) are strictly excluded from the feature matrix (`X`), and the train-test split is executed prior to fitting any transformers.
+* **Stratified 80/20 Split(`test_size=0.20`, `random_state=42`, `stratify=y`):** Allocates 2,884 sets for training and 721 unseen sets for evaluation while fixing the random seed for reproducibility and preserving the exact class balance (**57.8% High ROI**).
+* **Preprocessing Pipeline (`ColumnTransformer`):** Applies median imputation + `StandardScaler` to numerical features and constant imputation + `OneHotEncoder(handle_unknown = "ignore")` to categorical features.
   
+### Baseline Model (`LogisticRegression`, Test Set = 721)
+| Model | Accuracy | Precision (High ROI) | Recall (High ROI) | F1-score | ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline: Logistic Regression** | **0,8003** | **0,8289** | **0,8249** | **0,8269** | **0,8766** |
+
+*Next milestone: Compare tree-based ensemble models (`RandomForestClassifier`, `GradientBoostingClassifier`), evaluate feature importances, and serialize the winning model and pipeline.*

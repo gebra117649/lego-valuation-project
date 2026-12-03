@@ -1,4 +1,4 @@
-Set_ID,Name,Year,Theme,Theme_Group,Subtheme,Category,Packaging,Num_Instructions,Availability,Pieces,Minifigures,Owned,Rating,USD_MSRP,Total_Quantity,Current_Price,roi_pct,is_high_roi,msrp_per_piece,minifigs_per_100_pieces,set_age,is_licensed,img_url
+set_id,name,year,theme,theme_group,subtheme,category,packaging,num_instructions,availability,pieces,minifigures,owned,rating,usd_msrp,total_quantity,current_price,roi_pct,is_high_roi,msrp_per_piece,minifigs_per_100_pieces,set_age,is_licensed,img_url
 4515-1,Straight Rails,1991,Trains,Modern day,9V,Normal,Box,0,Retail,8.0,0.0,3024.0,4.0,12.99,19.0,50.4242,2.881770592763664,1,1.62375,0.0,33,0,https://cdn.rebrickable.com/media/sets/4515-1.jpg
 4520-1,Curved Rails,1991,Trains,Modern day,9V,Normal,Box,0,Retail,8.0,0.0,2934.0,3.8,12.99,3.0,16.0,0.23171670515781367,0,1.62375,0.0,33,0,https://cdn.rebrickable.com/media/sets/4520-1.jpg
 4531-1,Manual Points with Track,1991,Trains,Modern day,9V,Normal,Box,0,Retail,6.0,0.0,3047.0,4.0,27.99,5.0,28.0,0.0003572704537335321,0,4.665,0.0,33,0,https://cdn.rebrickable.com/media/sets/4531-1.jpg
