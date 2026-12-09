@@ -176,8 +176,8 @@ if matches.empty:
                     f"**Set `{search_query}` was not found** in the cleaned catalog of **{len(df):,} priced sets (1991–2023)**.\n\n"
                     "This catalog only includes sets where both original retail and secondary market prices are recorded. "
                     "Switch to the **🎛️ What-If Simulator** tab to score newer, upcoming, or custom set specifications."
-                )        
-else:
+                )
+        else:
             if len(matches) > 1:
                 chosen_label = st.selectbox(
                     f"Found {len(matches)} matching sets — select one:",
@@ -223,6 +223,7 @@ else:
                     c2.write(f"**Minifigs / 100 pcs:** {row['minifigs_per_100_pieces']:.2f}")
                     c3.write(f"**Community Rating:** {row['rating']:.1f} / 5.0")
                     c3.write(f"**Licensed IP:** {'Yes' if row['is_licensed'] == 1 else 'No'}")
+
 
 # ============================================================
 # TAB 2: WHAT-IF SIMULATOR
