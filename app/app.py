@@ -177,52 +177,52 @@ if matches.empty:
                     "This catalog only includes sets where both original retail and secondary market prices are recorded. "
                     "Switch to the **🎛️ What-If Simulator** tab to score newer, upcoming, or custom set specifications."
                 )
-        else:
-            if len(matches) > 1:
-                chosen_label = st.selectbox(
-                    f"Found {len(matches)} matching sets — select one:",
-                    options=matches["display_label"].tolist(),
-                )
-                row = matches[matches["display_label"] == chosen_label].iloc[0]
-            else:
-                row = matches.iloc[0]
+else:
+    if len(matches) > 1:
+        chosen_label = st.selectbox(
+            f"Found {len(matches)} matching sets — select one:",
+            options=matches["display_label"].tolist(),
+        )
+        row = matches[matches["display_label"] == chosen_label].iloc[0]
+    else:
+        row = matches.iloc[0]
 
-            input_df = pd.DataFrame([row[FEATURE_COLS]])
-            high_roi_prob = float(model.predict_proba(input_df)[0, 1])
+    input_df = pd.DataFrame([row[FEATURE_COLS]])
+    high_roi_prob = float(model.predict_proba(input_df)[0, 1])
 
-            col_img, col_info = st.columns([1, 2], gap="large")
+    col_img, col_info = st.columns([1, 2], gap="large")
 
-            with col_img:
-                st.image(
-                    row["img_url"],
-                    caption=f"{row['set_id']} — {row['name']}",
-                    width="stretch",
-                )
+    with col_img:
+        st.image(
+            row["img_url"],
+            caption=f"{row['set_id']} — {row['name']}",
+            width="stretch",
+        )
 
-            with col_info:
-                st.markdown(f"### {row['name']} (`{row['set_id']}`)")
-                st.markdown(
-                    f"**Theme:** {row['theme']} ({row['theme_group']})  |  "
-                    f"**Year:** {int(row['year'])}  |  "
-                    f"**Availability:** {row['availability']}"
-                )
+    with col_info:
+        st.markdown(f"### {row['name']} (`{row['set_id']}`)")
+        st.markdown(
+            f"**Theme:** {row['theme']} ({row['theme_group']})  |  "
+            f"**Year:** {int(row['year'])}  |  "
+            f"**Availability:** {row['availability']}"
+        )
 
-                m1, m2, m3, m4 = st.columns(4)
-                m1.metric("Original MSRP", f"${row['usd_msrp']:.2f}")
-                m2.metric("Current Price", f"${row['current_price']:.2f}")
-                m3.metric("Actual ROI", f"{row['roi_pct'] * 100:+.1f}%")
-                m4.metric("High-ROI Prob.", f"{high_roi_prob * 100:.1f}%")
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Original MSRP", f"${row['usd_msrp']:.2f}")
+        m2.metric("Current Price", f"${row['current_price']:.2f}")
+        m3.metric("Actual ROI", f"{row['roi_pct'] * 100:+.1f}%")
+        m4.metric("High-ROI Prob.", f"{high_roi_prob * 100:.1f}%")
 
-                render_signal_badge(high_roi_prob)
+        render_signal_badge(high_roi_prob)
 
-                with st.expander("View Intrinsic Set Characteristics"):
-                    c1, c2, c3 = st.columns(3)
-                    c1.write(f"**Pieces:** {int(row['pieces']):,}")
-                    c1.write(f"**Price / Piece:** ${row['msrp_per_piece']:.3f}")
-                    c2.write(f"**Minifigures:** {int(row['minifigures'])}")
-                    c2.write(f"**Minifigs / 100 pcs:** {row['minifigs_per_100_pieces']:.2f}")
-                    c3.write(f"**Community Rating:** {row['rating']:.1f} / 5.0")
-                    c3.write(f"**Licensed IP:** {'Yes' if row['is_licensed'] == 1 else 'No'}")
+        with st.expander("View Intrinsic Set Characteristics"):
+            c1, c2, c3 = st.columns(3)
+            c1.write(f"**Pieces:** {int(row['pieces']):,}")
+            c1.write(f"**Price / Piece:** ${row['msrp_per_piece']:.3f}")
+            c2.write(f"**Minifigures:** {int(row['minifigures'])}")
+            c2.write(f"**Minifigs / 100 pcs:** {row['minifigs_per_100_pieces']:.2f}")
+            c3.write(f"**Community Rating:** {row['rating']:.1f} / 5.0")
+            c3.write(f"**Licensed IP:** {'Yes' if row['is_licensed'] == 1 else 'No'}")
 
 
 # ============================================================
